@@ -1,5 +1,6 @@
 #include <iostream>
-#include<string>
+#include <string>
+#include <cmath>
 #include <sys/sysctl.h>
 #include <cstdint>
 using namespace std;
@@ -54,6 +55,10 @@ uint64_t getTotalMemory() {
 
 }
 
+double bytesToGiB(uint64_t bytes) {
+    return bytes / (1024 * 1024 * 1024);
+}
+
 int main() {
 
     double cpuUsage = 92.3;
@@ -61,7 +66,7 @@ int main() {
 
     cout << "SYSTEM RESOURCE MONITOR";
     cout << "\nCPU Cores: " << getCPUCount();
-    cout << "\nTotal RAM: " << getTotalMemory() << " GiB";
+    cout << "\nTotal RAM: " << bytesToGiB(getTotalMemory()) << " GiB";
     cout << "\nCPU Usage: " << cpuUsage << "%";
     cout << "\nCPU Status: " << getStatus(cpuUsage);
     cout << "\nMemory Usage: " << memoryUsage << "%\n"; 
