@@ -1,6 +1,7 @@
 #include <iostream>
 #include<string>
 #include <sys/sysctl.h>
+#include <cstdint>
 using namespace std;
 
 string getStatus(double usage) {
@@ -23,13 +24,34 @@ int getCPUCount() {
     int cpuCount = 0; // stores the cpu count
     size_t size = sizeof(cpuCount); // stores size of cpu count
 
-    sysctlbyname("hw.ncpu", &cpuCount, &size, nullptr, 0);
+    int result = sysctlbyname("hw.ncpu", &cpuCount, &size, nullptr, 0);
 
     // "hw.ncpu" - Information we are requesting
     // &cpuCount - Address where the result will be stored
     // &size - Address of the buffer size variable
 
+    if (result == -1) {
+        cerr << "Error: OPERATION FAILED" << endl;
+        return -1;
+    }
+    
     return cpuCount;
+}
+
+uint64_t getTotalMemory() {
+
+    uint64_t totalMemory = 0;
+    size_t size = sizeof(totalMemory);
+
+    int result = sysctlbyname("hw.memsize", &totalMemory, &size, nullptr, 0);
+
+    if (result == -1) {
+        cerr << "Error: OPERATION FAILED" << endl;
+        return 0;
+    }
+
+    return totalMemory;
+
 }
 
 int main() {
@@ -38,6 +60,8 @@ int main() {
     double memoryUsage = 62.3;
 
     cout << "SYSTEM RESOURCE MONITOR";
+    cout << "\nCPU Cores: " << getCPUCount();
+    cout << "\nTotal RAM: " << getTotalMemory() << " GiB";
     cout << "\nCPU Usage: " << cpuUsage << "%";
     cout << "\nCPU Status: " << getStatus(cpuUsage);
     cout << "\nMemory Usage: " << memoryUsage << "%\n"; 
